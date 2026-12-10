@@ -1,0 +1,51 @@
+DETEKTIF ALAM - VERSI WEB (HTML5) + MEDALI
+==========================================
+
+CARA MEMBUKA
+- Klik dua kali index.html (Chrome, Edge, atau Firefox). Tidak perlu internet, tidak perlu Flash.
+- Di HP: pakai file detektif-alam-hp.html (satu file berisi semuanya). Kirim/salin file itu ke HP,
+  lalu buka dengan Chrome atau Safari. Folder ini (index.html + js/font/suara) sering tidak bisa
+  dibuka langsung dari File Manager HP karena browser HP memblokir file di sebelahnya.
+- Untuk dibagikan lewat tautan: unggah SELURUH folder ini ke hosting statis
+  (GitHub Pages, Netlify Drop, itch.io jenis "HTML", atau hosting sekolah).
+- Bisa dimainkan di HP/tablet (posisi mendatar). Tombol arah di layar dipakai untuk Game Ular.
+- Progres pemain (bintang, medali, lencana) disimpan di browser masing-masing (localStorage),
+  pengganti SharedObject di Flash.
+
+ISI FOLDER
+- index.html        halaman game
+- js/aset.js        semua grafik & teks dari file .fla (diekspor otomatis, jangan diedit manual)
+- js/runtime.js     mesin tampilan pengganti Flash Player (kanvas, tombol, teks, suara, simpan data)
+- js/game.js        logika game (hasil pindahan kode ActionScript 3.0) + sistem MEDALI
+- suara/            file mp3 (sama seperti versi Animate)
+- font/             font Carlito & Caladea (bentuk dan ukurannya sama dengan Calibri & Cambria)
+- google-sheets/Kode.gs  kode Apps Script versi baru (ada lembar Medali)
+- alat/ekspor_xfl.py     alat untuk mengekspor ulang grafik jika file .fla diubah
+
+SISTEM MEDALI (tiap habitat punya medali sendiri)
+Medali Sawah (lambang padi), Medali Hutan (daun), Medali Laut (ikan),
+Medali Savana (pohon akasia), Medali Kutub (kepingan salju).
+Tiap medali punya 3 tingkat, diberikan di layar ending setiap level:
+- Perunggu : ending baik, minimal 3 dari 5 jawaban kuis benar
+- Perak    : minimal 4 jawaban benar DAN skor papan bukti minimal 80
+- Emas     : 5 jawaban benar, skor papan bukti 100, DAN menang Game Ular setelah kuis
+Yang disimpan selalu medali tertinggi. Medali juga tampil di kartu level (Peta)
+dan di layar "Hasil akhir" (Koleksi Medali). Klik medali untuk melihat syaratnya.
+
+Lencana khusus (layar Hasil akhir):
+- Mata Elang        : semua petunjuk ditemukan di kelima level
+- Detektif Mandiri  : ending baik tanpa memakai bantuan Hoo (hapus 2 jawaban)
+- Penjaga Rantai    : menang Game Ular di kelima habitat
+- Detektif Legenda  : medali Emas di kelima habitat
+Syarat bisa diubah di js/game.js, cari bagian "MEDALI" (fungsi hitungMedali dan cekLencana).
+
+GOOGLE SHEETS
+- URL_SHEETS dan KUNCI ada di bagian atas js/game.js (URL dari file .fla sudah dipasang).
+- Ganti isi Apps Script dengan google-sheets/Kode.gs, jalankan fungsi "siapkan" sekali,
+  lalu Terapkan > Kelola penerapan > Edit > Versi baru > Terapkan.
+- Data baru: lembar "Medali" (setiap selesai level) dan kolom medali di lembar "Selesai".
+
+JIKA FILE .FLA DIUBAH (grafik/teks/soal)
+  1. Ekstrak file .fla (ubah nama jadi .zip lalu ekstrak) ke sebuah folder.
+  2. python ekspor_xfl.py <folder_hasil_ekstrak> ../js/aset.js
+  Kunci jawaban kuis tetap diatur di js/game.js (array DATA, bagian "benar").
